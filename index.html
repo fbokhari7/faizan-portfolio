@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faizan Bokhari — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-light: #243B55;
+    --gold: #C49A2E;
+    --gold-light: #E8C76A;
+    --cream: #F8F5EF;
+    --cream-dark: #EDE8DF;
+    --text-dark: #0D1B2A;
+    --text-mid: #3D4F61;
+    --text-light: #6A7F94;
+    --white: #FFFFFF;
+    --border: rgba(13,27,42,0.12);
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--ff-body); color: var(--text-dark); background: var(--cream); line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196,154,46,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: var(--ff-display); font-size: 1.15rem; color: var(--white); letter-spacing: 0.02em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.4rem 1.1rem; border-radius: 3px; font-weight: 600 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 80px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg, transparent, transparent 80px,
+      rgba(196,154,46,0.03) 80px, rgba(196,154,46,0.03) 81px
+    ),
+    repeating-linear-gradient(
+      180deg, transparent, transparent 80px,
+      rgba(196,154,46,0.03) 80px, rgba(196,154,46,0.03) 81px
+    );
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,154,46,0.08) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(196,154,46,0.15); border: 1px solid rgba(196,154,46,0.3); color: var(--gold-light); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 { font-family: var(--ff-display); font-size: clamp(2.5rem, 5vw, 4rem); color: var(--white); font-weight: 700; line-height: 1.15; margin-bottom: 1.25rem; }
+  .hero h1 em { color: var(--gold-light); font-style: normal; }
+  .hero-lead { color: rgba(255,255,255,0.65); font-size: 1.05rem; font-weight: 300; max-width: 480px; margin-bottom: 1.5rem; line-height: 1.8; }
+  .hero-contact-strip { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 2rem; }
+  .hero-contact-item { font-size: 0.82rem; color: rgba(255,255,255,0.45); display: flex; align-items: center; gap: 0.6rem; }
+  .hero-contact-item span { color: rgba(255,255,255,0.7); }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; background: var(--gold); color: var(--navy); padding: 0.75rem 1.75rem; border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { display: inline-block; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); padding: 0.75rem 1.75rem; border-radius: 3px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(196,154,46,0.15); border: 1px solid rgba(196,154,46,0.2); border-radius: 4px; overflow: hidden; }
+  .stat { background: rgba(255,255,255,0.04); padding: 1.5rem; }
+  .stat-num { font-family: var(--ff-display); font-size: 2.2rem; color: var(--gold-light); font-weight: 700; line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-right-label { font-family: var(--ff-display); font-size: 0.85rem; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; font-style: italic; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+  .section-label::before { content: ''; height: 1px; width: 30px; background: var(--gold); }
+  .section-title { font-family: var(--ff-display); font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); font-weight: 700; margin-bottom: 1rem; line-height: 1.25; }
+  .section-sub { color: var(--text-mid); font-size: 1rem; font-weight: 300; max-width: 560px; line-height: 1.8; }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-body { font-size: 0.95rem; color: var(--text-mid); line-height: 1.85; margin-top: 1.25rem; }
+  .about-body p { margin-bottom: 0.9rem; }
+  .about-list { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .about-item { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.92rem; color: var(--text-mid); }
+  .about-item::before { content: '▸'; color: var(--gold); font-size: 0.8rem; margin-top: 0.25rem; flex-shrink: 0; }
+  .edu-cards { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .edu-card { background: var(--cream); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1rem 1.25rem; }
+  .edu-school { font-family: var(--ff-display); font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .edu-deg { font-size: 0.82rem; color: var(--text-mid); margin-bottom: 0.2rem; }
+  .edu-date { font-size: 0.75rem; color: var(--text-light); font-weight: 500; }
+  .avail-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(196,154,46,0.1); border: 1px solid rgba(196,154,46,0.25); color: var(--gold); font-size: 0.75rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 2px; margin-top: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .avail-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+
+  /* SKILLS */
+  .skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .skill-group { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; }
+  .sg-title { font-family: var(--ff-display); font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; }
+  .sg-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sg-pill { font-size: 0.74rem; font-weight: 500; background: var(--cream); border: 1px solid var(--border); color: var(--text-mid); padding: 0.22rem 0.65rem; border-radius: 2px; }
+
+  /* EXPERIENCE */
+  .experience { background: var(--white); }
+  .timeline { margin-top: 2.5rem; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .tl-item { padding: 0 0 2.5rem 2.5rem; position: relative; }
+  .tl-item::before { content: ''; position: absolute; left: -5px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--white); border: 2px solid var(--gold); }
+  .tl-date { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+  .tl-role { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.15rem; }
+  .tl-company { font-size: 0.88rem; color: var(--text-mid); font-weight: 500; margin-bottom: 0.75rem; }
+  .tl-achievements { display: flex; flex-direction: column; gap: 0.45rem; }
+  .tl-achievement { font-size: 0.87rem; color: var(--text-mid); display: flex; gap: 0.6rem; line-height: 1.65; }
+  .tl-achievement::before { content: '–'; color: var(--gold); flex-shrink: 0; }
+
+  /* PROJECTS */
+  .projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(13,27,42,0.1); }
+  .project-header { padding: 1.5rem 1.5rem 0; display: flex; align-items: flex-start; justify-content: space-between; }
+  .project-num { font-family: var(--ff-display); font-size: 2.2rem; font-weight: 700; color: var(--cream-dark); line-height: 1; }
+  .project-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(196,154,46,0.1); color: var(--gold); padding: 0.25rem 0.7rem; border-radius: 2px; border: 1px solid rgba(196,154,46,0.2); }
+  .project-body { padding: 0.75rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .project-title { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1rem; flex: 1; }
+  .project-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { font-size: 0.72rem; font-weight: 500; background: var(--cream); color: var(--text-mid); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 2px; }
+  .project-thumb { width: 100%; aspect-ratio: 16/9; background: var(--cream-dark); border-bottom: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+  .project-card:hover .project-thumb img { transform: scale(1.03); }
+  .project-thumb-placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, var(--gold) 140%); color: var(--white); text-align: center; padding: 1.25rem; }
+  .project-thumb-placeholder strong { font-family: var(--ff-display); font-size: 1.05rem; display: block; margin-bottom: 0.25rem; }
+  .project-thumb-placeholder span { color: rgba(255,255,255,0.72); font-size: 0.78rem; }
+  .project-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 3px; padding: 0.55rem 0.85rem; font-size: 0.78rem; font-weight: 600; text-decoration: none; line-height: 1; transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s; }
+  .project-link:hover { transform: translateY(-1px); }
+  .project-link.github { background: var(--navy); color: var(--white); border: 1px solid var(--navy); }
+  .project-link.github:hover { background: var(--navy-light); border-color: var(--navy-light); }
+  .project-link.live { background: rgba(196,154,46,0.12); color: var(--navy); border: 1px solid rgba(196,154,46,0.35); }
+  .project-link.live:hover { background: var(--gold); border-color: var(--gold); }
+  .github-icon { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+  /* TOOLS */
+  .tools { background: var(--navy); padding: 4rem 2rem; }
+  .tools .section-title { color: var(--white); }
+  .tools .section-label { color: var(--gold); }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .tool-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 1.25rem 1rem; text-align: center; transition: background 0.2s, border-color 0.2s; }
+  .tool-item:hover { background: rgba(196,154,46,0.1); border-color: rgba(196,154,46,0.3); }
+  .tool-emoji { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+  .tool-name { font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.7); letter-spacing: 0.03em; }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: start; max-width: 600px; }
+  .contact-form { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 2rem; }
+  .form-title { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-dark); letter-spacing: 0.04em; margin-bottom: 0.4rem; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border); border-radius: 3px;
+    font-family: var(--ff-body); font-size: 0.9rem; color: var(--text-dark);
+    background: var(--cream); outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .form-submit { width: 100%; background: var(--navy); color: var(--white); border: none; padding: 0.85rem; border-radius: 3px; font-family: var(--ff-body); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s; }
+  .form-submit:hover { background: var(--navy-light); }
+  .contact-info { padding-top: 0.5rem; }
+  .contact-lead { font-size: 1rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .contact-item:last-of-type { border-bottom: none; }
+  .ci-icon { width: 40px; height: 40px; border-radius: 4px; background: rgba(196,154,46,0.1); border: 1px solid rgba(196,154,46,0.2); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .ci-label { font-size: 0.72rem; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .ci-val { font-size: 0.92rem; color: var(--text-dark); font-weight: 500; }
+  .ci-val a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .ci-val a:hover { color: var(--gold); }
+
+  footer { background: var(--navy); padding: 2rem; text-align: center; border-top: 1px solid rgba(196,154,46,0.15); }
+  footer p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+  footer span { color: var(--gold); }
+
+
+  /* DASHBOARD GRID */
+  .dashboard-grid { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2.5rem; }
+  .dashboard-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(13,27,42,0.08); }
+  .dashboard-card-header { background: var(--navy); padding: 1.25rem 1.75rem; border-bottom: 3px solid var(--gold); }
+  .dashboard-card-title { font-family: var(--ff-display); color: var(--white); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.35rem; }
+  .dashboard-card-desc { color: rgba(255,255,255,0.68); font-size: 0.88rem; line-height: 1.6; max-width: 700px; }
+  .dashboard-embed { padding: 0; background: var(--cream-dark); overflow: hidden; }
+  .dashboard-note { margin-top: 1.5rem; font-size: 0.86rem; color: var(--text-light); text-align: center; }
+  @media (max-width: 520px) { .dashboard-embed { padding: 0; } }
+
+  /* TABLEAU */
+  .tableau-section { background: var(--white); }
+  .tableau-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 3rem; }
+  .tableau-profile-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--navy); color: var(--white); text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 3px; font-weight: 600; font-size: 0.9rem; margin-top: 1.5rem; transition: background 0.2s, transform 0.15s; }
+  .tableau-profile-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .tableau-profile-btn::before { content: '📊'; font-size: 1rem; }
+  .tableau-embed-wrap { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--cream); }
+  .tableau-embed-header { background: var(--navy); padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+  .tableau-embed-title { font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
+  .tableau-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+  .tableau-open-link { font-size: 0.75rem; color: var(--gold-light); text-decoration: none; font-weight: 500; }
+  .tableau-open-link:hover { text-decoration: underline; }
+  .tableau-iframe-wrap { position: relative; width: 100%; padding-bottom: 62%; background: var(--cream-dark); }
+  .tableau-iframe-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .tableau-vizzes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .tableau-viz-card { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .tableau-viz-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(13,27,42,0.09); }
+  .tviz-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border-bottom: 1px solid var(--border); }
+  .tviz-body { padding: 1rem 1.25rem 1.25rem; flex: 1; }
+  .tviz-title { font-family: var(--ff-display); font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.35rem; }
+  .tviz-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 0.9rem; }
+  .tviz-link { font-size: 0.8rem; font-weight: 600; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; display: inline-flex; align-items: center; gap: 0.35rem; transition: color 0.2s; }
+  .tviz-link:hover { color: var(--gold); }
+  .tviz-link::after { content: '→'; }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 800px) {
+    .hero-inner, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .hero-stats { margin-top: 2rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Faizan <span>Bokhari</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#tableau">Tableau</a></li>
+
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1>Data Analyst /<br><em>Business Analyst</em><br>Intern</h1>
+      <p class="hero-lead">Graduate-level Data Analyst with hands-on experience in Python, SQL, Excel, and Tableau. Skilled in data cleaning, exploratory data analysis, dashboard development, and translating data into actionable business insights.</p>
+      <div class="hero-contact-strip">
+        <div class="hero-contact-item">📍 <span>Franklin, MA · Remote & Hybrid Open</span></div>
+        <div class="hero-contact-item">📧 <span>faizanb@bu.edu</span></div>
+        <div class="hero-contact-item">📱 <span>(508) 333-8419</span></div>
+        <div class="hero-contact-item">💼 <span><a href="https://www.linkedin.com/in/faizan-bokhari" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,46,0.4);">linkedin.com/in/faizan-bokhari</a></span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="Faizan_bokhari.pdf" class="btn-outline" download>Download Resume</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-right-label">At a glance</div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">MS</div><div class="stat-label">Applied Data Analytics · Boston University</div></div>
+        <div class="stat"><div class="stat-num">MS</div><div class="stat-label">Data Science · Eastern University</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Analytical by training. Communicative by practice.</h2>
+        <div class="about-body">
+          <p>I'm a graduate-level Data Analyst currently pursuing my MS in Applied Data Analytics at Boston University. I bring hands-on experience in Python, SQL, Excel, Tableau, data cleaning, exploratory data analysis, dashboard development, and business intelligence reporting.</p>
+          <p>I specialize in translating raw data into clear business insights through structured analysis, KPI reporting, visualization, and practical recommendations for decision-makers.</p>
+        </div>
+        <div class="about-list">
+          <div class="about-item">EDA, statistical analysis, and data validation with Python & R</div>
+          <div class="about-item">Dashboard development in Tableau, Power BI, and Excel for KPI reporting</div>
+          <div class="about-item">SQL database design, ETL pipelines, and KPI reporting</div>
+          <div class="about-item">Translating findings into clear, actionable business insights</div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.12s">
+        <div class="section-label">Education</div>
+        <div class="edu-cards">
+          <div class="edu-card">
+            <div class="edu-school">Boston University</div>
+            <div class="edu-deg">MS in Applied Data Analytics (In Progress)</div>
+            <div class="edu-date">Aug 2025 – Present · Boston, MA</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-school">Eastern University</div>
+            <div class="edu-deg">MS in Data Science</div>
+            <div class="edu-date">Mar 2023 – Mar 2025 · Philadelphia, PA</div>
+          </div>
+        </div>
+        <div class="avail-tag"><span class="avail-dot"></span>Actively seeking Data / Business Analyst internships</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Technical Skills</div>
+      <h2 class="section-title">Tools I use to tell the story in your data.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group fade-up">
+        <div class="sg-title">Programming & Analysis</div>
+        <div class="sg-pills">
+          <span class="sg-pill">Python</span><span class="sg-pill">SQL</span><span class="sg-pill">R</span>
+          <span class="sg-pill">Pandas</span><span class="sg-pill">NumPy</span><span class="sg-pill">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up" style="transition-delay:0.08s">
+        <div class="sg-title">Visualization</div>
+        <div class="sg-pills">
+          <span class="sg-pill">Tableau</span><span class="sg-pill">Power BI</span><span class="sg-pill">Matplotlib</span>
+          <span class="sg-pill">Seaborn</span><span class="sg-pill">Excel Charts</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up" style="transition-delay:0.16s">
+        <div class="sg-title">Databases & Platforms</div>
+        <div class="sg-pills">
+          <span class="sg-pill">PostgreSQL</span><span class="sg-pill">MySQL</span>
+          <span class="sg-pill">Jupyter Notebook</span><span class="sg-pill">ETL</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up" style="transition-delay:0.24s">
+        <div class="sg-title">Concepts</div>
+        <div class="sg-pills">
+          <span class="sg-pill">EDA</span><span class="sg-pill">Data Cleaning</span><span class="sg-pill">KPI Reporting</span>
+          <span class="sg-pill">Data Modeling</span><span class="sg-pill">Business Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Where I've put data to work.</h2>
+      <p class="section-sub">Roles spanning AI systems evaluation, business consulting, and six years of operational analytics.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-up">
+        <div class="tl-date">Nov 2025 – Present</div>
+        <div class="tl-role">AI Trainer – Data Science & Analytics</div>
+        <div class="tl-company">Handshake AI · Remote</div>
+        <div class="tl-achievements">
+          <div class="tl-achievement">Evaluated AI-generated outputs for accuracy, clarity, and data quality using structured analytical criteria</div>
+          <div class="tl-achievement">Analyzed model responses and identified inconsistencies in data workflows and logic</div>
+          <div class="tl-achievement">Provided detailed feedback to improve AI system performance in data analysis and reporting tasks</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-date">Oct 2025 – Dec 2025</div>
+        <div class="tl-role">Build Student Consultant</div>
+        <div class="tl-company">The Build Fellowship by Open Avenues · Remote</div>
+        <div class="tl-achievements">
+          <div class="tl-achievement">Analyzed 120+ years of U.S. precipitation data using Python (pandas, NumPy) to identify long-term climate trends</div>
+          <div class="tl-achievement">Created visualizations with Matplotlib and Seaborn to communicate environmental patterns and anomalies</div>
+          <div class="tl-achievement">Delivered a structured analytical report summarizing findings and supporting data-driven insights</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-date">Jun 2019 – Mar 2025</div>
+        <div class="tl-role">IT Systems Analyst</div>
+        <div class="tl-company">KMN LLC DBA Papa John's · Warwick, RI</div>
+        <div class="tl-achievements">
+          <div class="tl-achievement">Built Tableau and Excel dashboards to track sales, delivery performance, and operational metrics across multiple locations</div>
+          <div class="tl-achievement">Analyzed regional delivery data to identify low-order zones, supporting targeted marketing that increased orders by ~3%</div>
+          <div class="tl-achievement">Automated recurring reports and improved data accuracy through structured validation and reporting processes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">End-to-end analytics projects with code, dashboards, and business context.</h2>
+      <p class="section-sub">A curated set of Python, SQL, Excel, and Tableau projects. Each card includes a visual preview, GitHub link, and live dashboard link where available.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-thumb">
+          <img src="california_housing.png" alt="California Housing Price Prediction project screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">01</div>
+          <span class="project-tag">Machine Learning</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">California Housing Price Prediction</div>
+          <div class="project-desc">Built machine learning models using Random Forest and Linear Regression to predict housing prices. Performed feature engineering, model tuning with GridSearchCV, and evaluated performance using RMSE and R².</div>
+          <div class="project-chips">
+            <span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Random Forest</span><span class="chip">Regression</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/California-Housing-Project" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.06s">
+        <div class="project-thumb">
+          <img src="law_schools.png" alt="Law School Database and Analytics project screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">02</div>
+          <span class="project-tag">Database Design</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Law School Database & Analytics System</div>
+          <div class="project-desc">Designed a relational database schema and implemented ETL processes to organize admissions, costs, bar passage, and employment data for structured analysis.</div>
+          <div class="project-chips">
+            <span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">ETL</span><span class="chip">Data Modeling</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/Law-Schools" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.12s">
+        <div class="project-thumb">
+          <img src="London_Bike_Share.png" alt="London Bike Share Analysis project screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">03</div>
+          <span class="project-tag">Transportation</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">London Bike Share Analysis</div>
+          <div class="project-desc">Cleaned and analyzed time-series transportation data to identify seasonal usage trends, peak demand periods, and operational planning insights.</div>
+          <div class="project-chips">
+            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">EDA</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/London-Bike-Share" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.18s">
+        <div class="project-thumb">
+          <img src="Global_burden_of_TB.png" alt="Global Burden of Tuberculosis project screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">04</div>
+          <span class="project-tag">Tableau</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Tableau Dashboard Portfolio</div>
+          <div class="project-desc">Developed interactive dashboards showing executive KPIs, profitability trends, churn behavior, and business performance for decision-makers.</div>
+          <div class="project-chips">
+            <span class="chip">Tableau</span><span class="chip">KPI Design</span><span class="chip">Data Visualization</span><span class="chip">BI</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/Tableau-Project" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="project-link live" href="#tableau">Live Dashboards</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.24s">
+        <div class="project-thumb">
+          <img src="Superstore_Sale.png" alt="Superstore profitability dashboard screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">05</div>
+          <span class="project-tag">Excel / BI</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Superstore Profitability & Loss Analysis</div>
+          <div class="project-desc">Analyzed sales and profitability to identify loss drivers, weak-performing categories, and opportunities for improving margin performance.</div>
+          <div class="project-chips">
+            <span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Profitability</span><span class="chip">Dashboard</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/Superstore_excel" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="project-link live" href="#dashboard-superstore">Live Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.30s">
+        <div class="project-thumb">
+          <img src="Walmart_Sales_and_Analysis.png" alt="Walmart Sales Analysis project screenshot" loading="lazy" />
+        </div>
+        <div class="project-header">
+          <div class="project-num">06</div>
+          <span class="project-tag">Retail Analytics</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Walmart Sales Analysis</div>
+          <div class="project-desc">Business analytics project focused on retail sales trends, performance metrics, and dashboard-style reporting for revenue and operational insights.</div>
+          <div class="project-chips">
+            <span class="chip">Excel</span><span class="chip">Sales Analysis</span><span class="chip">Dashboard</span><span class="chip">Business Insights</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link github" href="https://github.com/fbokhari7/Project-Walmart-" target="_blank" rel="noopener">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="project-link live" href="#dashboard-sales">Related Sales Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TABLEAU -->
+<section class="tableau-section" id="tableau">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Tableau Dashboards</div>
+      <h2 class="section-title">Interactive dashboards built for business decision-making.</h2>
+      <p class="section-sub">Explore featured dashboards directly inside this portfolio. Each dashboard demonstrates KPI reporting, profitability analysis, customer behavior analysis, and executive-level data storytelling.</p>
+      <a href="https://public.tableau.com/app/profile/faizan.bokhari/vizzes" target="_blank" class="tableau-profile-btn">View Full Tableau Profile</a>
+    </div>
+    <div class="dashboard-grid">
+
+      <article class="dashboard-card fade-up" id="dashboard-adventureworks">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-title">AdventureWorks Sales Profitability Analysis</div>
+          <p class="dashboard-card-desc">Executive overview of sales and profitability performance, designed to highlight business KPIs, revenue patterns, and decision-ready insights for leadership.</p>
+        </div>
+        <div class="dashboard-embed">
+          <div class='tableauPlaceholder' id='viz1777742850965' style='position: relative; width:100%;'>
+            <noscript>
+              <a href='#'><img alt='AdventureWorks Sales Profitability Analysis' src='https://public.tableau.com/static/images/Ad/AdventureWorksSalesProfitabilityAnalysis/ExecutiveOverview/1_rss.png' style='border: none; max-width:100%;' /></a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+              <param name='host_url' value='https://public.tableau.com/' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='AdventureWorksSalesProfitabilityAnalysis/ExecutiveOverview' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='en-US' />
+            </object>
+          </div>
+        </div>
+      </article>
+      <article class="dashboard-card fade-up" id="dashboard-superstore">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-title">Superstore Profitability & Loss Driver Analysis</div>
+          <p class="dashboard-card-desc">Profitability dashboard focused on identifying loss drivers, weak-performing categories, and business areas where margin improvement opportunities exist.</p>
+        </div>
+        <div class="dashboard-embed">
+          <div class='tableauPlaceholder' id='viz1777742941759' style='position: relative; width:100%;'>
+            <noscript>
+              <a href='#'><img alt='Superstore Profitability & Loss Driver Analysis' src='https://public.tableau.com/static/images/Su/SuperstoreProfitabilityLossDriverAnalysis/ProfitabilityLossDriverAnalysis/1_rss.png' style='border: none; max-width:100%;' /></a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+              <param name='host_url' value='https://public.tableau.com/' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='SuperstoreProfitabilityLossDriverAnalysis/ProfitabilityLossDriverAnalysis' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='en-US' />
+            </object>
+          </div>
+        </div>
+      </article>
+      <article class="dashboard-card fade-up" id="dashboard-telco">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-title">Telco Churn – Executive Overview</div>
+          <p class="dashboard-card-desc">Customer churn dashboard showing retention risks, churn patterns, and customer segments that require targeted business action.</p>
+        </div>
+        <div class="dashboard-embed">
+          <div class='tableauPlaceholder' id='viz1777743006194' style='position: relative; width:100%;'>
+            <noscript>
+              <a href='#'><img alt='Telco Churn – Executive Overview' src='https://public.tableau.com/static/images/Cu/CustomerChurnInsightsintheTelecommunicationsIndustry/TelcoChurnExecutiveOverview/1_rss.png' style='border: none; max-width:100%;' /></a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+              <param name='host_url' value='https://public.tableau.com/' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='CustomerChurnInsightsintheTelecommunicationsIndustry/TelcoChurnExecutiveOverview' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='en-US' />
+            </object>
+          </div>
+        </div>
+      </article>
+      <article class="dashboard-card fade-up" id="dashboard-sales">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-title">Executive Sales Dashboard</div>
+          <p class="dashboard-card-desc">Sales performance dashboard built for executive review, showing revenue trends, performance indicators, and business-level sales insights.</p>
+        </div>
+        <div class="dashboard-embed">
+          <div class='tableauPlaceholder' id='viz1777743067864' style='position: relative; width:100%;'>
+            <noscript>
+              <a href='#'><img alt='Executive Sales Dashboard' src='https://public.tableau.com/static/images/Ex/ExecutiveSalesPerformanceOverview_17676673295360/ExecutiveSalesDashboard/1_rss.png' style='border: none; max-width:100%;' /></a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+              <param name='host_url' value='https://public.tableau.com/' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='ExecutiveSalesPerformanceOverview_17676673295360/ExecutiveSalesDashboard' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='en-US' />
+            </object>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="dashboard-note">Tip: use the Tableau toolbar inside each dashboard to explore, filter, or open the full interactive view.</p>
+
+    <script type="text/javascript">
+      function loadTableauViz(id, desktopHeight, mobileHeight) {
+        var divElement = document.getElementById(id);
+        if (!divElement) return;
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '100%';
+        vizElement.style.height = window.innerWidth < 700 ? mobileHeight : desktopHeight;
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      }
+      loadTableauViz('viz1777742850965', '850px', '600px');
+      loadTableauViz('viz1777742941759', '850px', '600px');
+      loadTableauViz('viz1777743006194', '850px', '600px');
+      loadTableauViz('viz1777743067864', '850px', '600px');
+    </script>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Tech Stack</div>
+      <h2 class="section-title">My everyday toolkit.</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-item"><span class="tool-emoji">🐍</span><div class="tool-name">Python</div></div>
+      <div class="tool-item"><span class="tool-emoji">🗄️</span><div class="tool-name">SQL</div></div>
+      <div class="tool-item"><span class="tool-emoji">📊</span><div class="tool-name">Tableau</div></div>
+      <div class="tool-item"><span class="tool-emoji">📈</span><div class="tool-name">Power BI</div></div>
+      <div class="tool-item"><span class="tool-emoji">🔢</span><div class="tool-name">Excel</div></div>
+      <div class="tool-item"><span class="tool-emoji">🧮</span><div class="tool-name">R</div></div>
+      <div class="tool-item"><span class="tool-emoji">🐘</span><div class="tool-name">PostgreSQL</div></div>
+      <div class="tool-item"><span class="tool-emoji">📓</span><div class="tool-name">Jupyter</div></div>
+      <div class="tool-item"><span class="tool-emoji">🤖</span><div class="tool-name">Scikit-learn</div></div>
+      <div class="tool-item"><span class="tool-emoji">📉</span><div class="tool-name">Matplotlib</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ADDITIONAL INFORMATION -->
+<section class="about" id="additional">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Additional Information</div>
+      <h2 class="section-title">Availability & professional strengths.</h2>
+      <div class="about-list">
+        <div class="about-item">Eligible to work in the United States; available for remote or hybrid internship roles</div>
+        <div class="about-item">Strong communication skills with experience translating technical findings into clear business insights</div>
+        <div class="about-item">Actively seeking Data Analyst Intern or Business Analyst Intern opportunities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's connect.</h2>
+      <p class="section-sub">Actively seeking Data Analyst Intern or Business Analyst Intern opportunities. Remote or hybrid. Let's talk.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info fade-up">
+        <p class="contact-lead">Whether you have an internship opening, a project that needs analytical support, or simply want to connect — I'm happy to chat. I respond within 24 hours.</p>
+        <div class="contact-item">
+          <div class="ci-icon">📧</div>
+          <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:faizanb@bu.edu">faizanb@bu.edu</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div><div class="ci-label">Phone</div><div class="ci-val">(508) 333-8419</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💼</div>
+          <div><div class="ci-label">LinkedIn</div><div class="ci-val"><a href="https://www.linkedin.com/in/faizan-bokhari" target="_blank" rel="noopener">linkedin.com/in/faizan-bokhari</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🐙</div>
+          <div><div class="ci-label">GitHub</div><div class="ci-val"><a href="https://github.com/fbokhari7" target="_blank" rel="noopener">github.com/fbokhari7</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📊</div>
+          <div><div class="ci-label">Tableau</div><div class="ci-val"><a href="https://public.tableau.com/app/profile/faizan.bokhari/vizzes" target="_blank" rel="noopener">Tableau Public Portfolio</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-label">Location</div><div class="ci-val">Franklin, MA · Open to remote & hybrid</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Faizan Bokhari</span> · Data Analyst · Boston University</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
